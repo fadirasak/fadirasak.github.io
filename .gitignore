@@ -175,3 +175,8 @@ cython_debug/
 .DS_Store
 .marimo
 test/
+
+# marimo Studio projects: the view's src/lib is source code, not a build folder
+!projects/**/src/lib/
+projects/**/__marimo__/
+projects/**/studio/**/.locks/

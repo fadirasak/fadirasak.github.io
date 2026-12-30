@@ -34,6 +34,14 @@ jobs:
         run: |
           python scripts/build.py
 
+      - name: 📊 Export marimo Studio projects
+        run: |
+          uvx --from "marimo-studio[deno]==0.4.2" marimo-studio view export dashboard \
+            --target projects/ab_test/ab_test.py \
+            --runtime zero-python \
+            --prepare-timeout 600 \
+            --output _site/ab-test
+
       - name: 📤 Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

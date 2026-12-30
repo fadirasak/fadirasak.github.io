@@ -39,6 +39,17 @@ def export_html_wasm(notebook_path: str, output_dir: str, as_app: bool = False) 
         return False
 
 
+# marimo Studio projects, exported by the deploy workflow: (title, summary, link)
+STUDIO_PROJECTS = [
+    (
+        "Email A/B Test",
+        "Did the emails make people buy more? A 64,000-customer experiment with "
+        "significance tests, sequential testing and CUPED.",
+        "ab-test/",
+    ),
+]
+
+
 def generate_index(all_notebooks: List[str], output_dir: str) -> None:
     """Generate the index.html file."""
     print("Generating index.html")
@@ -64,6 +75,16 @@ def generate_index(all_notebooks: List[str], output_dir: str) -> None:
     <div class="grid gap-4">
 """
             )
+            for title, summary, link in STUDIO_PROJECTS:
+                f.write(
+                    f'      <div class="p-4 border border-gray-200 rounded">\n'
+                    f'        <h3 class="text-lg font-semibold mb-2">{title}</h3>\n'
+                    f'        <p class="mb-3 text-gray-700">{summary}</p>\n'
+                    f'        <div class="flex gap-2">\n'
+                    f'          <a href="{link}" class="px-3 py-1 bg-gray-100 hover:bg-gray-200 rounded">Open App</a>\n'
+                    f"        </div>\n"
+                    f"      </div>\n"
+                )
             for notebook in all_notebooks:
                 notebook_name = notebook.split("/")[-1].replace(".py", "")
                 display_name = notebook_name.replace("_", " ").title()
