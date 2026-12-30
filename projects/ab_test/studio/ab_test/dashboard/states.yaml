@@ -1,0 +1,24 @@
+# Prepared states for the zero-python export: one per audience the dropdown
+# offers, so every option works in the browser with no Python server. A
+# dropdown's frontend value is a one-item array of its option label.
+schema: marimo-export.states.v1
+default_state: everyone
+states:
+  everyone:
+    audience: [Everyone]
+  new_customers:
+    audience: [New customers]
+  existing_customers:
+    audience: [Existing customers]
+  bought_mens_only:
+    audience: ["Bought men's only"]
+  bought_womens_only:
+    audience: ["Bought women's only"]
+  bought_both:
+    audience: [Bought both]
+  phone:
+    audience: [Phone]
+  web:
+    audience: [Web]
+  multichannel:
+    audience: [Multichannel]
